@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070f">
+<meta name="description" content="Documentation: setup guides and the full command list.">
+<meta property="og:title" content="Documentation | Centrex">
+<meta property="og:description" content="Setup guides and every command, with examples and required permissions.">
+<meta property="og:image" content="https://centrex.vercel.app/assets/images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Documentation | Centrex</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://centrex.vercel.app/docs.html">
+<meta property="og:url" content="https://centrex.vercel.app/docs.html">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#docMain">Skip to content</a>
+<header class="nav"><div class="wrap nav-in"><a class="brand" href="index.html"><img data-logo alt="" width="32" height="32"><span data-bot-name></span></a><div class="nav-tools"><button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button><a class="btn btn-ghost sm" href="index.html">Back to home</a></div></div></header>
+<main class="wrap docs">
+  <h1 class="docs-title">Documentation</h1>
+  <p class="lead">Setup guides and every command. Default prefix: <code class="ic">!</code></p>
+  <label class="sr" for="docSearch">Search the documentation</label>
+  <input id="docSearch" type="search" placeholder="Search commands and guides..." autocomplete="off">
+  <p class="sr" id="docCount" role="status"></p>
+  <div class="docs-grid">
+    <nav class="toc" id="toc" aria-label="Documentation sections"></nav>
+    <div id="docMain" class="doc-main" aria-busy="true"><div class="skel skel-block" aria-hidden="true"></div><div class="skel skel-block" aria-hidden="true"></div></div>
+  </div>
+  <div class="empty" id="docEmpty" hidden><p>Nothing matches your search.</p><button class="btn btn-ghost sm" id="docClear" type="button">Clear search</button></div>
+  <div class="cta docs-cta"><h2>Need more help?</h2><p class="sub">Ask in the support server.</p><a class="btn btn-primary" href="#" data-support>Join the support server</a></div>
+</main>
+<footer class="foot"><div class="wrap"><p class="muted">&copy; <span id="year"></span> <span data-bot-name></span>. <a href="index.html">Home</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p></div></footer>
+<script defer src="js/config.js"></script>
+<script defer src="js/copy.js"></script>
+<script defer src="js/meta.js"></script>
+<script defer src="js/docs.js"></script>
+</body>
+</html>

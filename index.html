@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Centrex is a Discord bot with AntiNuke, AutoMod, tickets, music, levelling, role menus and more.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Centrex">
+<meta property="og:title" content="Centrex | Discord Bot">
+<meta property="og:description" content="Protect, manage and grow your Discord server.">
+<meta property="og:image" content="https://centrex.vercel.app/assets/images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070f">
+<title>Centrex | Discord Bot</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://centrex.vercel.app/">
+<meta property="og:url" content="https://centrex.vercel.app/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<a class="skip" href="#home">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#home"><img data-logo alt="" width="32" height="32"><span data-bot-name></span></a>
+    <div class="nav-tools">
+      <button class="icon-btn" id="palBtn" type="button" aria-label="Search commands (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <a href="#home">Home</a><a href="#features">Features</a><a href="#commands">Commands</a><a href="#stats">Statistics</a><a href="docs.html">Docs</a><a href="#support">Support</a>
+      <a class="btn btn-primary sm" href="#" data-invite>Invite Bot</a>
+    </nav>
+  </div>
+<i class="bar" id="bar"></i></header>
+<main>
+<section id="home" class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="badge">POWERED BY DISCORD</span>
+      <h1 data-tagline></h1>
+      <p class="lead" data-description></p>
+      <div class="actions">
+        <a class="btn btn-primary glow" href="#" data-invite>Add to Discord</a>
+        <a class="btn btn-ghost" href="#features">Explore Features</a>
+      </div>
+      <p class="status" id="statusLine"><i class="dot"></i> <span id="statusText">Online</span></p>
+    </div>
+    <div class="hero-vis"><div class="orb" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><img data-logo alt="" width="140" height="140"></div>
+    <div class="term" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i><span id="termTitle"></span></div><pre id="termBody"></pre></div></div>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+<section id="features" class="sec"><div class="wrap">
+  <h2>Features</h2><p class="sub">Everything your community needs. Edit these in js/config.js.</p>
+  <div class="grid" id="featureGrid"></div>
+</div></section>
+<section id="commands" class="sec"><div class="wrap">
+  <h2>Commands</h2><p class="sub" id="cmdNote">Example commands only. Replace them with your own.</p>
+  <div class="tools">
+    <label class="sr" for="search">Search commands</label>
+    <input id="search" type="search" placeholder="Search commands..." autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  </div>
+  <p class="sr" id="count" role="status"></p>
+  <div class="grid cmds" id="cmdGrid" aria-busy="true"><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div></div>
+  <button class="btn btn-ghost" id="moreBtn" type="button" hidden></button>
+  <div class="empty" id="empty" hidden><p id="emptyMsg">No commands match. Clear the search or pick another category.</p><button class="btn btn-ghost sm" id="clearFilters" type="button">Clear filters</button></div>
+</div></section>
+<section id="stats" class="sec"><div class="wrap">
+  <h2>Statistics</h2><p class="sub" id="statsNote">Centrex in numbers.</p>
+  <div class="grid stats" id="statGrid"></div>
+</div></section>
+<section id="pricing" class="sec"><div class="wrap">
+  <h2>Pricing</h2><p class="sub" id="pricingNote">Example plans. No payments are processed on this website.</p>
+  <div class="grid plans" id="pricingGrid"></div>
+</div></section>
+<section id="changelog" class="sec"><div class="wrap">
+  <h2>What's new</h2><p class="sub" id="changelogNote">Example entries. Replace them with your real updates.</p>
+  <ol class="timeline" id="timeline"></ol>
+</div></section>
+<section id="faq" class="sec"><div class="wrap">
+  <h2>FAQ</h2><div class="faqs" id="faqList"></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="cta">
+  <h2>Ready to upgrade your server?</h2><p class="sub">Invite the bot in a few clicks and start customizing.</p>
+  <a class="btn btn-primary glow" href="#" data-invite>Invite to Discord</a>
+</div></div></section>
+<section id="support" class="sec"><div class="wrap">
+  <h2>Support</h2><p class="sub">Get help or read the docs.</p>
+  <div class="grid">
+    <a class="card link" href="#" data-support><h3>Support server</h3><p>Join the community and ask questions.</p></a>
+    <a class="card link" href="#" data-docs><h3>Documentation</h3><p>Guides and command reference.</p></a>
+    <a class="card link" href="#" data-contact><h3>Contact</h3><p data-contact-text></p></a>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in">
+  <div><a class="brand" href="#home"><img data-logo alt="" width="28" height="28" loading="lazy"><span data-bot-name></span></a><p class="muted" data-description></p></div>
+  <nav class="flinks" aria-label="Footer"><a href="#features">Features</a><a href="#commands">Commands</a><a href="#stats">Statistics</a><a href="#support">Support</a><a href="#pricing">Pricing</a><a href="#changelog">What's new</a><a href="#faq">FAQ</a><a href="docs.html">Docs</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="#" data-support>Support server</a><span id="socials"></span></nav>
+  <p class="muted">&copy; <span id="year"></span> <span data-bot-name></span>. All rights reserved.</p>
+</div></footer>
+<button class="top" id="top" aria-label="Back to top" hidden>&#8593;</button>
+<dialog id="palette" aria-label="Command search"><div class="pal-box">
+  <input id="palInput" type="text" role="combobox" aria-expanded="true" aria-controls="palList" placeholder="Search commands..." autocomplete="off" spellcheck="false">
+  <ul id="palList" role="listbox"></ul>
+  <p class="pal-hint">Enter to select &middot; Shift+Enter to copy &middot; Esc to close</p>
+</div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:1rem">This site needs JavaScript to show its content.</p></noscript>
+<script defer src="js/config.js"></script>
+<script defer src="js/copy.js"></script>
+<script defer src="js/meta.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="js/extras.js"></script>
+</body>
+</html>
